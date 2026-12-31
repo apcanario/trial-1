@@ -225,15 +225,15 @@ test('a frame that is late does not take the pause away: what waits is not drawn
   await expect.poll(() => page.evaluate(waits), 'and comes in the pause').toEqual([0, 0]);
 });
 
-test('in the frame of a change the board wears the drawings of what is in view alone, and each part looks as with all of them', async ({ page }) => {
+test('in the frame of a change the board wears the drawings and the layouts of what is in view alone, and each part looks as with all of them', async ({ page }) => {
   test.setTimeout(240_000);
   await page.emulateMedia({ reducedMotion: 'reduce' }); // nothing may be on its way in one of the two measures
   await page.goto(`${WHOLE}?theme=esc&mode=light`);
   await fontsHere(page);
   const said = await page.evaluate(async () => {
     const root = document.getElementById('grid')!.shadowRoot!, based = ['esc', 'portfolio', 'rcl', 'grv'], wrong: string[] = [], seen = new Set<string>(), rules: number[][] = [];
-    // after the library, the frame of the board and what the look draws by hand
-    const count = () => root.adoptedStyleSheets.slice(3).reduce((n, s) => n + s.cssRules.length, 0), frames = async (n: number) => { while (n--) await new Promise<void>(done => requestAnimationFrame(() => setTimeout(done))); };
+    // all of them: the layouts of the library, the frame of the board, what the look draws by hand, and the drawings of the base
+    const count = () => root.adoptedStyleSheets.reduce((n, s) => n + s.cssRules.length, 0), frames = async (n: number) => { while (n--) await new Promise<void>(done => requestAnimationFrame(() => setTimeout(done))); };
     const look = (cells: Element[]) => new Map(cells.flatMap(c => [c, ...c.querySelectorAll('*')]).flatMap(el => ['', '::before', '::after'].map(p => { const s = getComputedStyle(el, p); return [`${(el.closest('[data-cell]') as HTMLElement).dataset.cell} ${el.localName} ${(el as HTMLElement).dataset?.el ?? ''}${p}`, el, p, p && s.content === 'none' ? '' : [...s].filter(n => !/^(transition|animation)/.test(n)).map(n => `${n}:${s.getPropertyValue(n)}`).join(';')] as const; })).map(([name, el, p, css], i) => [`${i} ${name}`, css] as const));
     const tiles = [...root.querySelectorAll<HTMLElement>('[data-cell]')], names = tiles.map(t => t.dataset.cell!);
     let at = 0;
@@ -244,7 +244,7 @@ test('in the frame of a change the board wears the drawings of what is in view a
       await frames(2);
       document.querySelector<HTMLElement>(`#themes [value="${based[++at % based.length]}"]`)!.click();
       for (let i = 0; i < 5; i++) await null; // what the library does with new markup
-      const cells = tiles.filter(t => t.style.contentVisibility !== 'hidden' && t.parentElement!.style.display !== 'none' && t.querySelector('[data-place]'));
+      const cells = tiles.filter(t => t.style.contentVisibility !== 'hidden' && t.parentElement!.style.display !== 'none');
       for (const c of cells) seen.add(c.dataset.cell!);
       const few = count(), worn = root.adoptedStyleSheets.slice(0, -1); // the last is the cut: nothing moves
       await frames(1); // settled(): the whole sheet, and no pause yet
@@ -260,7 +260,7 @@ test('in the frame of a change the board wears the drawings of what is in view a
   expect(said.wrong.slice(0, 20)).toEqual([]);
   expect(said.seen, 'each part that the base draws there, on main more than 80').toBeGreaterThan(REACHED ? Object.keys(DESK).length : 80);
   const middle = said.rules.map(([few, all]) => few / all).sort((a, b) => a - b)[said.rules.length >> 1];
-  console.log(`${said.seen} parts, ${said.rules.length} changes, the rules of the base in the frame are ${(middle * 100).toFixed(0)} % of all in the middle, ${(Math.max(...said.rules.map(([f, a]) => f / a)) * 100).toFixed(0)} % at most`);
+  console.log(`${said.seen} parts, ${said.rules.length} changes, the rules in the frame are ${(middle * 100).toFixed(0)} % of all in the middle, ${(Math.max(...said.rules.map(([f, a]) => f / a)) * 100).toFixed(0)} % at most`);
   expect(middle, 'a third of the rules, in the middle').toBeLessThan(.34);
 });
 

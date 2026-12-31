@@ -1,5 +1,6 @@
 """The build of the switchboard: the order, the pieces for a site with its own frame, the foundations and the records."""
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -264,6 +265,15 @@ class Pieces(unittest.TestCase):
             self.assertEqual(board_build.PIECE.sub("", css), whole)
             self.assertGreater(len(board_build.PIECE.findall(css)), 70)
             self.assertEqual(board_build.PIECE.sub("", board_build.small_pieces(css)).split(), board_build.small(whole).split())
+
+    def test_the_layouts_are_cut_too_and_together_they_are_the_library(self):
+        board = board_build.read()
+        cut = board_build.PIECE.split(board.lib_pieces)
+        self.assertEqual("".join(cut[0::2]).split(), board.lib.split())
+        self.assertGreater(len(cut[1::2]), 70)
+        served = {name for mark in cut[1::2] for name in mark[7:-2].split()}
+        for name in re.findall(r'data-part="([\w-]+)"', "".join(css for mark, css in zip(cut[1::2], cut[2::2]) if mark != "/*part:*/")):
+            self.assertIn(name, served, "a part with a rule in a piece that no mark names would have no layout in the frame")
 
     def test_a_key_outside_changes_no_weight(self):
         """[data-cell] and its :has() weigh two. With a key outside the :has() weighs nothing, and the key one."""
