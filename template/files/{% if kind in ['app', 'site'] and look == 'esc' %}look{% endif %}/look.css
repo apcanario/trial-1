@@ -284,7 +284,7 @@ svg { display: block; pointer-events: none; }
   .view .title { font-size: 48px; }
   .sub { font-size: var(--text-l); }
   .view .pan { display: block; position: absolute; right: 24px; top: 50%; width: min(100cqh - 36px, 38cqw); translate: 0 -50%; }
-  .page > .seg { align-self: flex-start; width: calc(62cqw - 48px); }
+  .page > .seg { align-self: flex-start; width: max(62cqw - 48px, 12.5em); } /* in em: with large text it has room for its words */
 }
 
 /* ---- Sheet: it comes from the foot over a scrim; in its cell a piece of it shows, with its grip ---- */
