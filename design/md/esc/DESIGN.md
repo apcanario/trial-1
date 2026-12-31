@@ -59,6 +59,7 @@ typography:
   text-l:
     fontFamily: "\"Inter\", system-ui, sans-serif"
     fontSize: "15px"
+    fontWeight: 500
   font-display:
     fontFamily: "\"Instrument Serif\", serif"
 rounded:
@@ -79,6 +80,7 @@ motion:
     timingFunction: "ease"
   time-morph:
     duration: "220ms"
+    timingFunction: "ease"
   time-slide:
     duration: "280ms"
     timingFunction: "cubic-bezier(.3, .8, .3, 1)"
@@ -95,17 +97,23 @@ motion:
     timingFunction: "cubic-bezier(.3, .8, .3, 1)"
   time-sweep:
     duration: "400ms"
+    timingFunction: "ease-in-out"
   time-step:
     duration: "700ms"
 components:
   button:
+    backgroundColor: "{colors.dark.lit}"
+    textColor: "{colors.dark.on-lit}"
     rounded: "{rounded.radius-pill}"
+    typography: "{typography.text-l}"
   card-meta:
     rounded: "{rounded.radius-pill}"
-  disclosure:
-    textColor: "{colors.dark.fg}"
-  disclosure-summary:
+  choice-item:
     rounded: "{rounded.radius}"
+    typography: "{typography.text-m}"
+  disclosure-summary:
+    rounded: "{rounded.more-radius}"
+    typography: "{typography.text-l}"
   field:
     textColor: "{colors.dark.fg}"
   field-label:
@@ -115,24 +123,46 @@ components:
   field-error:
     textColor: "{colors.dark.fg}"
   row:
-    textColor: "{colors.dark.fg}"
-    rounded: "{rounded.radius}"
+    backgroundColor: "{colors.dark.slider-track}"
+    typography: "{typography.text-l}"
   row-current:
     backgroundColor: "{colors.dark.lit}"
     textColor: "{colors.dark.on-lit}"
-    rounded: "{rounded.radius}"
+    typography: "{typography.text-l}"
+  sheet-opener:
+    rounded: "{rounded.radius-pill}"
+    typography: "{typography.text-l}"
   sheet:
     textColor: "{colors.dark.fg}"
-  sheet-label:
-    textColor: "{colors.dark.fg}"
+    typography: "{typography.text-m}"
+  sheet-heading:
+    typography: "{typography.text-l}"
+  sheet-close:
+    rounded: "{rounded.radius-pill}"
+    typography: "{typography.text-m}"
   sheet-field:
     rounded: "{rounded.radius}"
+  sheet-next:
+    backgroundColor: "{colors.dark.lit}"
+    textColor: "{colors.dark.on-lit}"
+    rounded: "{rounded.radius-pill}"
+    typography: "{typography.text-l}"
   switch:
     rounded: "{rounded.radius}"
+    typography: "{typography.text-l}"
   tabs:
-    textColor: "{colors.dark.fg}"
+    rounded: "{rounded.radius-pill}"
+  tabs-tab:
+    rounded: "{rounded.radius-pill}"
+    typography: "{typography.text-m}"
   toast-note:
     textColor: "{colors.dark.fg}"
+    typography: "{typography.text-m}"
+  toast-text:
+    typography: "{typography.text-l}"
+  toast-action:
+    rounded: "{rounded.radius-pill}"
+    typography: "{typography.text-m}"
 ---
 
 # esc

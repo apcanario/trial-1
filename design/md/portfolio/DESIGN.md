@@ -59,10 +59,18 @@ motion:
     duration: "900ms"
     timingFunction: "ease-in-out"
 components:
+  button:
+    backgroundColor: "{colors.light.orange}"
+    textColor: "{colors.light.on-orange}"
+    height: "44px"
   card-meta:
     textColor: "{colors.light.hi-fg}"
-  disclosure:
-    textColor: "{colors.light.ink}"
+  choice-item:
+    height: "44px"
+  choice-item-chosen:
+    backgroundColor: "{colors.light.orange}"
+    textColor: "{colors.light.on-orange}"
+    height: "44px"
   field:
     textColor: "{colors.light.ink}"
   field-label:
@@ -78,24 +86,46 @@ components:
   pager-step:
     height: "44px"
   row:
-    textColor: "{colors.light.ink}"
+    height: "44px"
   row-current:
     backgroundColor: "{colors.light.orange}"
     textColor: "{colors.light.on-orange}"
+    height: "44px"
+  sheet-opener:
+    backgroundColor: "{colors.light.ground}"
   sheet:
     backgroundColor: "{colors.light.ground}"
     textColor: "{colors.light.ink}"
-  sheet-label:
-    textColor: "{colors.light.ink}"
+  sheet-close:
+    backgroundColor: "{colors.light.ink}"
+    textColor: "{colors.light.ground}"
+    height: "44px"
   sheet-field:
     backgroundColor: "{colors.light.ground}"
+    textColor: "{colors.light.ink}"
+  sheet-next:
+    backgroundColor: "{colors.light.orange}"
+    textColor: "{colors.light.on-orange}"
   slider-output:
     textColor: "{colors.light.hi-fg}"
-  tabs:
-    textColor: "{colors.light.ink}"
+  switch:
+    height: "44px"
+  tabs-tab:
+    height: "44px"
+  tabs-tab-chosen:
+    backgroundColor: "{colors.light.ink}"
+    textColor: "{colors.light.ground}"
+    height: "44px"
+  toast-opener:
+    backgroundColor: "{colors.light.ground}"
   toast-note:
     backgroundColor: "{colors.light.ground}"
     textColor: "{colors.light.ink}"
+  toast-action:
+    backgroundColor: "{colors.light.orange}"
+    textColor: "{colors.light.on-orange}"
+  toast-close:
+    backgroundColor: "{colors.light.ground}"
 ---
 
 # portfolio
@@ -129,7 +159,7 @@ Contrast of the pairs that the look names:
 
 ## Typography
 
-- `sans`: "Archivo", Arial Narrow, Arial, sans-serif. Set most often in the parts as `400 16px/1.4`.
+- `sans`: "Archivo", Arial Narrow, Arial, sans-serif. Set most often in the parts as `400 16px/1.4`, `400 18px/1.2`, `900 19px/1`.
 - `mono`: "Space Mono", ui-monospace, Menlo, Consolas, monospace. Set most often in the parts as `700 12px/1.4`, `700 13px/16px`, `700 12px/1`.
 
 Sizes that grow with the window, which the tokens of this format cannot hold:
