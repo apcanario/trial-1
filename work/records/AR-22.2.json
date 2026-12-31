@@ -1,0 +1,11 @@
+{
+ "id": "AR-22.2",
+ "result": "BLOCKED",
+ "pr": 20,
+ "head": "a3f4669c164c56a950bc56c4dc408122e506494f",
+ "base": "6644c66214eaff23f798b13e288758988d9e28ae",
+ "opened": "2026-12-31T19:02:03Z",
+ "merged": "2026-12-31T19:02:15Z",
+ "runs": 1,
+ "files": 0
+}
