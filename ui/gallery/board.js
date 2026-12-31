@@ -112,7 +112,9 @@ const names = Object.keys(fronts), whole = !!grid.querySelector('[data-board]');
 export const asked = new URLSearchParams(location.search);
 const sheetOf = css => { const s = new CSSStyleSheet(); s.replaceSync(css); return s; };
 const template = html => { const t = document.createElement('template'); t.innerHTML = html; return t; };
-const ALWAYS = [lib, frame].map(sheetOf), PLAYED = sheetOf(played?.css ?? '');
+/** CSS in pieces: [parts, CSS, parts, CSS, …], marked by board_build.py (PIECE). What stands before the first mark is for all, and so is a piece with no name. */
+const cutUp = css => { const cut = ['', ...css.split(/\/\*part:([\w -]*)\*\//)]; return cut.flatMap((names, i) => i % 2 || !cut[i + 1].trim() ? [] : [{ parts: names ? names.split(' ') : null, css: cut[i + 1], sheet: null }]); };
+const ALWAYS = [lib, frame].map(sheetOf), LAYOUTS = cutUp(lib), PLAYED = sheetOf(played?.css ?? '');
 // while the look changes nothing moves: the grid cuts in one frame
 // The empty layer is for speed: with a layer that comes or goes the browser works out the styles of the root at once. Without it Chromium first asks each element of the root, also those of the hundred tiles
 // that wait, about each rule that came or went: 45 ms at CPU 6x between two looks of the base, more than the styles themselves (docs/plans/tk-44/README.md)
@@ -186,9 +188,7 @@ function take(name, { css, markup, under, instruments: own }) {
   front.sheet = sheetOf(mine);
   if (form !== undefined) {
     front.form = sheetOf(form);
-    // the same in pieces: [parts, CSS, parts, CSS, …], marked by board_build.py (PIECE). What stands before the first mark is for all, and so is a piece with no name
-    const cut = ['', ...form.split(/\/\*part:([\w -]*)\*\//)];
-    front.pieces = cut.flatMap((names, i) => i % 2 || !cut[i + 1].trim() ? [] : [{ parts: names ? names.split(' ') : null, css: cut[i + 1], sheet: null }]);
+    front.pieces = cutUp(form); // the same in pieces
   }
   // a look that draws with a script (front.js), and by chance: its markup gets the throw of the seed here, so a change of look has nothing to draw
   front.own = globalThis.switchboardFronts?.[name];
@@ -241,8 +241,9 @@ export const plain = part => whole && !!grid.querySelector(`[data-board-plain] >
 /** Does the base draw this part in this look? Its CSS is in the sheet of the form, for the field is one of the parts that a root can show alone. */
 export const placed = (name, part) => !!fronts[name].markup?.[part]?.content.querySelector('[data-place]');
 export const sheets = (name, form) => [...ALWAYS, fronts[name].sheet, ...form && fronts[name].form ? [fronts[name].form] : []];
-/** The sheets of a root for the frame of a change: of the base only the drawings of the parts that a person sees. The browser asks each element about each rule for a name (data-el), so the drawings of the
-    hundred parts that wait cost more than all else in that frame: 748,000 questions for 429 elements (docs/plans/tk-44/README.md). settled() puts the whole sheet there again. */
+/** The sheets of a root for the frame of a change: of the base only the drawings and the layouts of the parts that a person sees. The browser asks each element about each rule for a name (data-el), so the drawings of the
+    hundred parts that wait cost more than all else in that frame: 748,000 questions for 429 elements (docs/plans/tk-44/README.md). settled() puts the whole sheet there again.
+    The layouts of the library were half of the rules that were left, 866 of 1802 with the chart in view, for parts that are not. */
 const partly = new WeakMap(); // root -> puts the whole sheet there. Not told by the cut: that of an earlier change can be taken away in the middle of this one
 function inFrame(root, name, form, shown) {
   const { pieces } = fronts[name];
@@ -250,7 +251,8 @@ function inFrame(root, name, form, shown) {
   if (!form || !pieces || pieces.length < 2) return sheets(name, form);
   const parts = new Set(shown.flatMap(cell => [...cell.querySelectorAll('[data-part]')].map(el => el.dataset.part)));
   partly.set(root, () => { partly.delete(root); root.adoptedStyleSheets = [...sheets(name, form), ...root.adoptedStyleSheets.includes(CUT) ? [CUT] : []]; });
-  return [...sheets(name), ...pieces.filter(one => !one.parts || one.parts.some(p => parts.has(p))).map(one => one.sheet ??= sheetOf(one.css))];
+  const seen = all => all.filter(one => !one.parts || one.parts.some(p => parts.has(p))).map(one => one.sheet ??= sheetOf(one.css)), [, ...rest] = sheets(name);
+  return [...seen(LAYOUTS), ...rest, ...seen(pieces)];
 }
 /** The sheets of an instrument in a look, or nothing when the look does not draw it. */
 export const worn = (name, part) => fronts[name].worn?.[part] && [PLAYED, ...sheets(name), fronts[name].worn[part]];

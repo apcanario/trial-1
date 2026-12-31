@@ -83,6 +83,7 @@ class Board:
     played_css: str = ""
     undrawn: dict = field(default_factory=dict)  # look -> what it does not draw yet (ui/lib/undrawn.json)
     form: dict = field(default_factory=dict)    # tile of the group "Form" -> { bare, word, part }: the library's fields and buttons as an app has them, and the parts of a form (part: it has a contract)
+    lib_pieces: str = ""                        # the CSS of the library with the marks of PIECE, for board.js; empty: `lib` has no pieces
     scripts: list = field(default_factory=list)  # whose scripts the page has, when these are more than it shows (fewer())
 
 
@@ -331,7 +332,10 @@ def read(ui: Path = UI, check: bool = True) -> Board:
         # a tile with no template there is a part of the library, with a contract
         own = {n: ui / "lib" / "parts" / f"{n}.html" for n in words if n not in tiles}
         board.form = {n: {"bare": tiles.get(n) or own[n].read_text("utf-8").strip(), "word": word, "part": n in own, "desk": n in order.get("desk", {})} for n, word in words.items()}
-        board.lib = small("\n".join([board.lib, *(f.read_text("utf-8") for n in [*own, *(["hang"] if order.get("desk") else [])] if (f := ui / "lib" / f"{n}.css").exists())]))
+        layouts = {n: f.read_text("utf-8") for n in [*own, *(["hang"] if order.get("desk") else [])] if (f := ui / "lib" / f"{n}.css").exists()}
+        # the same layouts with a mark before each file, as in based(): in the frame of a change of look the board wears those of the parts in view
+        board.lib_pieces = small_pieces("".join([board.lib, *(f"\n/*part:{' '.join(serves(n, css))}*/{css}" for n, css in layouts.items())]))
+        board.lib = small("\n".join([board.lib, *layouts.values()]))
     if names := order.get("instruments"):
         lib = ui / "lib" / "instruments"
         board.played = {n: re.sub(r"\s*\n\s*", "", (lib / f"{n}.html").read_text("utf-8")).replace(FINGER, FINGER * HANDS) for n in names}
@@ -525,7 +529,7 @@ def data(board: Board, inline: bool = False, under: dict | None = None) -> str:
     """The JSON for <script type="application/json" id="fronts">. inline: with the looks in it; the CSS of the first one is in the page already."""
     first = next(iter(board.looks))
     looks = {n: {"name": k.word, "new": k.app["new"], **({"invented": True} if k.invented else {}), **({"markup": k.markup, "under": (under or {}).get(n, ""), **({"instruments": drawn_as(k)} if k.played else {}), **({} if n == first else {"css": k.css})} if inline else {})} for n, k in board.looks.items()}
-    return json.dumps({"lib": board.lib, "frame": board.frame, **({"played": {"css": board.played_css, "bare": board.played}} if board.played else {}), "fronts": looks}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return json.dumps({"lib": board.lib_pieces or board.lib, "frame": board.frame, **({"played": {"css": board.played_css, "bare": board.played}} if board.played else {}), "fronts": looks}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def joined(paths: list) -> str:
