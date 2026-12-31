@@ -177,11 +177,15 @@ test('through a link to the toolkit the command does the same, and a wrong numbe
 });
 
 test('one browser of some that does not start ends the run, and it does not hang', async ({}, info) => {
-  const dir = copy(info.outputDir, []), first = join(info.outputDir, 'first'), exe = join(info.outputDir, 'browser');
-  // the first one starts, and each one after it does not: a folder can be made one time
-  writeFileSync(exe, `#!/bin/sh\nmkdir '${first}' 2>/dev/null || exit 1\nexec '${process.env.VERIFY_CHROMIUM ?? chromium.executablePath()}' "$@"\n`, { mode: 0o755 });
-  const code = await new Promise(done => { const p = execFile(process.execPath, [TOOL, dir, '--part', 'card,button', '--jobs', '2'], { timeout: 20_000, killSignal: 'SIGKILL', env: { ...process.env, VERIFY_CHROMIUM: exe } }, () => done(p.exitCode)); });
-  expect(code).toBe(2);
+  const dir = copy(info.outputDir, []), first = join(info.outputDir, 'first'), asked = join(info.outputDir, 'asked'), exe = join(info.outputDir, 'browser');
+  // the first one starts, and each one after it does not: a folder can be made one time. Each one that is asked for writes a line
+  writeFileSync(exe, `#!/bin/sh\necho one >> '${asked}'\nmkdir '${first}' 2>/dev/null || exit 1\nexec '${process.env.VERIFY_CHROMIUM ?? chromium.executablePath()}' "$@"\n`, { mode: 0o755 });
+  const run = await new Promise<{ code: number | null; signal: string | null; out: string }>(done => { const p = execFile(process.execPath, [TOOL, dir, '--part', 'card,button', '--jobs', '2'], { timeout: 20_000, killSignal: 'SIGKILL', env: { ...process.env, VERIFY_CHROMIUM: exe } }, (_, out, err) => done({ code: p.exitCode, signal: p.signalCode, out: out + err })); });
+  // the reason first: with one browser asked for, none fails and 0 is right; SIGKILL is a run that hangs
+  expect(existsSync(asked) ? readFileSync(asked, 'utf8').trim().split('\n').length : 0, `browsers asked for\n${run.out}`).toBe(2);
+  expect(run.signal, `it hangs: stopped after 20 s\n${run.out}`).toBe(null);
+  expect(run.out).toMatch(/^front check: a browser did not start: /m);
+  expect(run.code, run.out).toBe(2);
 });
 
 test('the starter has a drawing for each standard part', () => {

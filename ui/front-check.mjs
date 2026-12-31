@@ -1428,7 +1428,7 @@ export async function check(folders, { parts: only, jobs = Math.min(12, Math.max
   const beside = new Set(fronts.map(f => dirname(f.folder)));
   if (all) for (const d of ['fronts', 'concepts']) if (existsSync(join(UI, d))) beside.add(join(UI, d));
   const others = (near ?? (siblings && only === undefined ? [...beside].flatMap(lookFolders).filter(d => !names.has(d) && (siblings === true || siblings.includes(basename(d)))) : [])).map(f => readFront(resolve(f), parts));
-  const tmp = mkdtempSync(join(tmpdir(), 'front-check-')), results = new Map(), launch = () => chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}).catch(e => { throw new Error(/Executable doesn't exist/.test(e.message) ? 'there is no Chromium here. `npx playwright install chromium` in the folder of the toolkit brings it. Is there one already? Then: export VERIFY_CHROMIUM=<its path>' : e.message); });
+  const tmp = mkdtempSync(join(tmpdir(), 'front-check-')), results = new Map(), launch = () => chromium.launch(process.env.VERIFY_CHROMIUM ? { executablePath: process.env.VERIFY_CHROMIUM } : {}).catch(e => { throw new Error(/Executable doesn't exist/.test(e.message) ? 'there is no Chromium here. `npx playwright install chromium` in the folder of the toolkit brings it. Is there one already? Then: export VERIFY_CHROMIUM=<its path>' : `a browser did not start: ${e.message}`); });
   let shares = [];
   try {
     await Promise.all([...fronts, ...others].map(f => readTokens(f, tmp)));
@@ -1465,11 +1465,11 @@ export async function check(folders, { parts: only, jobs = Math.min(12, Math.max
     });
     const own = safari === true ? await webkit.launch().catch(() => null) : safari || null;
     if (safari && !own) { second.length = 0; notes.push('not looked at in WebKit, the browser of an iPhone: it is not on this machine. `npx playwright install webkit` in the folder of the toolkit brings it, then run this again'); }
-    // one browser for each processor, and its tabs share it: one for each tab costs about a tenth more time, for the same pictures
+    // one browser for each processor, and its tabs share it: one for each tab costs about a tenth more time, for the same pictures. Two at the least, as with the tabs: how many start on a small machine is then no surprise
     const tabs = Math.min(jobs, list.length), mine = [];
     try {
       // one that does not start ends the run, and those that did start are closed: an open browser keeps the process alive
-      const started = given ? [] : await Promise.allSettled(Array.from({ length: Math.min(tabs, cpus().length) }, async () => mine.push(await launch()))), failed = started.find(s => s.reason);
+      const started = given ? [] : await Promise.allSettled(Array.from({ length: Math.min(tabs, Math.max(2, cpus().length)) }, async () => mine.push(await launch()))), failed = started.find(s => s.reason);
       if (failed) throw failed.reason;
       const browsers = given ? [given] : mine;
       await Promise.all([...Array.from({ length: tabs }, (_, n) => work(list, browsers[n % browsers.length])), ...own ? [work(second, own)] : []]);
