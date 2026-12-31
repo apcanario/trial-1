@@ -31,7 +31,7 @@ button { font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
 .block { flex: 1; min-height: var(--hit); display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding: 0 var(--s3); font-size: min(25cqw, 40cqh); text-align: left; color: var(--on-orange); background: var(--orange); }
 .block .to { font-size: .64em; color: inherit; background: none; }
 /* large text: the button is as high as its words, and what has no room in the tile scrolls */
-.tile:has(> .block, > .fold) { overflow: hidden auto; } .tile > .block { flex: 1 0 auto; overflow-wrap: anywhere; }
+.tile:has(> .block, > .fold, > .numbers) { overflow: hidden auto; } .tile > .block { flex: 1 0 auto; overflow-wrap: anywhere; }
 .pair { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-block: var(--row-rule) solid var(--ink); }
 .plate { min-height: var(--hit); padding: 0 var(--s2); white-space: nowrap; background: var(--ground); }
 .pair > .plate { white-space: normal; overflow-wrap: anywhere; } /* a word that has no room breaks: a longer language */
@@ -218,7 +218,7 @@ button.picture[aria-busy="true"] { background: var(--hatch); }
 .entry-row { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--s3); min-height: var(--hit); padding: 0 var(--s3); }
 .entry-row + .entry-row { border-top: var(--row-rule) solid var(--ink); }
 .at { order: -1; }
-.name { font-size: clamp(22px, 13.5cqw, 40px); white-space: nowrap; }
+.name { font-size: clamp(22px, 13.5cqw, 40px); white-space: nowrap; } .entry-row > .name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .entry-row[aria-current="true"] { background: var(--orange); color: var(--on-orange); }
 
 /* ---- Toast, drawn for the gallery: the caption plate of a figure, at the left foot. It comes out of the edge; while it is there the arrow in the tile stands on ink ---- */
