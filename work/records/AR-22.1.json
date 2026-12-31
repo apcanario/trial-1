@@ -1,0 +1,11 @@
+{
+ "id": "AR-22.1",
+ "result": "DONE",
+ "pr": 10,
+ "head": "fe3a70f6a01516675701449fbe0eb12062fcca77",
+ "base": "0af7f74a37ec9b37c2e2cfc3ca6447a8c1f8a425",
+ "opened": "2026-12-31T15:15:33Z",
+ "merged": "2026-12-31T15:16:10Z",
+ "runs": 1,
+ "files": 254
+}
