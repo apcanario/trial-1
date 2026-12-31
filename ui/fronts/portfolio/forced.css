@@ -1,0 +1,5 @@
+/* With forced colours, the arrows and the signs of play and pause, that this theme draws as a shape on a ground. The rules for all themes: ui/lib/forced.css. It goes when the base draws these components (AR-22). */
+@media (forced-colors: active) {
+  .to { background: none !important; } .to::before { forced-color-adjust: none !important; background: ButtonText !important; }
+  .tri, .bars { forced-color-adjust: none !important; background: ButtonText !important; } .picture[aria-pressed="true"] .bars { background: HighlightText !important; }
+}

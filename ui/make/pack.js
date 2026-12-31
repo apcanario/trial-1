@@ -50,12 +50,12 @@ export function basis(look, parts) {
   return forms.length ? `${look.base.names}${Object.entries(look.base.draw).filter(([name]) => own.has(name)).map(([, css]) => css).join('')}${look.base.theme}` : '';
 }
 /** The drawing as this kit needs it: with an effect its marks are variables. */
-export const drawn = (data, look, parts, kit) => { const css = drawing(data, look, parts) + basis(look, parts); return effective(kit) ? ground(look) + unmark(css, true) : unmark(css, false); };
+export const drawn = (data, look, parts, kit) => { const css = drawing(data, look, parts) + basis(look, parts) + data.forced; return effective(kit) ? ground(look) + unmark(css, true) : unmark(css, false); };
 /** The box of a part. The starter is as high as its words. A real look is drawn for 230 px; some of its parts need more on a phone, and more again with other lines or letters. */
 export function cellOf(data, look, kit) {
   const real = look.name !== 'starter', other = real && ['corner', 'line', 'space', 'face', 'size'].some(f => kit[f] !== start(look.name)[f]);
   const tall = real ? (other ? ':where([data-cell]:not([data-played])) { height: 252px; }\n' : '') + Object.entries(look.plates.tall ?? {}).map(([form, h]) => `:where([data-cell="${form}"]) { height: ${Math.round(h * (other ? 1.35 : 1))}px; }\n`).join('') : ':where([data-cell="table"]) { height: 280px; }\n';
-  return (real ? data.cell : data.cell.replace('height: 230px', 'min-height: 120px')).replace('/* The box of a part. Your own CSS says another height, and', '/* The box of a part.') + tall;
+  return (real ? data.cell : data.cell.replace(/.*14\.375em.*\n/, '').replace('height: 230px', 'min-height: 120px')).replace('/* The box of a part. Your own CSS says another height, and', '/* The box of a part.') + tall;
 }
 /** The lines that name the faces: those of the look, and the one that a person chose. `from` gives the address of a file. */
 export function faceRules(data, look, kit, from) {

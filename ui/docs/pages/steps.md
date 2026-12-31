@@ -94,7 +94,7 @@ pan.addEventListener('partchange', e => console.log(e.detail.value, e.detail.str
 **A `<div data-cell="…">`:** the theme draws only what is in one. What follows in this step is about these. The examples on the pages of the components have no theme: no box, and `lib.css` in place of `look.css`, which has it already.
 
 - **Keep the box, and in it each `class`, `data-part`, `data-el`, and each `<i>` and `<svg>`.** They are the drawing. Change the words, the values, `id`, `for` and `aria-controls`. An `id` is in the page one time.
-- **A box is 230 px high, an instrument 380 px, and it does not grow.** `height: auto` breaks the drawing. Write a height for a smaller one. These hold in each theme to take: 88 px for a row of tabs with no panel, 96 px for one switch, 160 px for two, 110 px for a slider with ticks. Leave the others as they are.
+- **A box is 230 px high, an instrument 380 px, and it does not grow.** Six grow with the size of the letters: `danger`, `tiles`, `tabs`, `toast`, `disclosure` and `button`. `height: auto` breaks the drawing. Write a height for a smaller one. These hold in each theme to take: 88 px for a row of tabs with no panel, 96 px for one switch, 160 px for two, 110 px for a slider with ticks. Leave the others as they are.
 - **A slider has two forms.** `slider` is large, for one value that counts. `slider-ticks` is low, for one of many settings; its theme draws ten steps, so leave `data-ticks="10"` as it is.
 - **No box stands in a box.** Tabs over other components: delete each whole element with `data-el="panel"` in the box of the tabs (in some themes they stand before the row of tabs), and write your own after the box, in the page. Then they are as high as what is in them:
 
