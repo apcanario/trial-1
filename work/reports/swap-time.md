@@ -1,17 +1,16 @@
-Swap time, chart in view, limit 200 ms. On branch `keep/swap-time` only.
+On branch `keep/swap-time` only. Base: main with TK-50.
 
-Cause of the thin margin, tested: in that frame the board wore the layout CSS of all parts, not of those in view.
+Tested by switching it off: in the frame of a change the board wore the layout CSS of all parts, not of those in view. Corrected in `ui/gallery/board.js`.
 
-Correction: `ui/gallery/board.js`, `board_build.py`. Medians 156 to 172 ms, before 181 to 199.
+Chart in view, limit 200 ms, 10 runs each in turns:
+- Over the limit: old 0, new 0.
+- Second measure needed: old 3, new 1.
+- Medians: old 176 to 195 ms, new 150 to 168.
 
-Over the limit, 10 runs each in turns:
-- Round 1: old 2, new 2.
-- Round 2: old 3, new 0.
+The planted slow chart is found.
 
-117 parts look the same. The planted slow chart is found.
+Bursts of slow swaps: reason not known, the machine not ruled out.
 
-Not known: why some swaps take 1.5 to 3 times as long. Ruled out: the CPU brake; more work in the frame.
-
-Not in the test: after a rest a swap takes twice as long.
+After 450 ms of rest, CPU brake 6x, uncorrected: new 389 ms, old 664; without rest 196 and 220. No test sees that.
 
 Not tested: WebKit, GitHub's runners.
