@@ -55,7 +55,7 @@ export const drawn = (data, look, parts, kit) => { const css = drawing(data, loo
 export function cellOf(data, look, kit) {
   const real = look.name !== 'starter', other = real && ['corner', 'line', 'space', 'face', 'size'].some(f => kit[f] !== start(look.name)[f]);
   const tall = real ? (other ? ':where([data-cell]:not([data-played])) { height: 252px; }\n' : '') + Object.entries(look.plates.tall ?? {}).map(([form, h]) => `:where([data-cell="${form}"]) { height: ${Math.round(h * (other ? 1.35 : 1))}px; }\n`).join('') : ':where([data-cell="table"]) { height: 280px; }\n';
-  return (real ? data.cell : data.cell.replace('height: max(230px, 14.375em)', 'min-height: 120px')).replace('/* The box of a part. Your own CSS says another height, and', '/* The box of a part.') + tall;
+  return (real ? data.cell : data.cell.replace(/.*14\.375em.*\n/, '').replace('height: 230px', 'min-height: 120px')).replace('/* The box of a part. Your own CSS says another height, and', '/* The box of a part.') + tall;
 }
 /** The lines that name the faces: those of the look, and the one that a person chose. `from` gives the address of a file. */
 export function faceRules(data, look, kit, from) {

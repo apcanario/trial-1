@@ -19,7 +19,7 @@ What is new for a person who uses the library, the newest version first. The for
 
 ### Fixed
 
-- **Large text.** With text at 200 % no word is cut in `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, `thread`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit. The box of a component that is still drawn in a `<div data-cell>` grows with the text: `danger`, `tiles`, `tabs`, `toast`, `disclosure` and `button` are whole too.
+- **Large text.** With text at 200 % no word is cut in `count`, `month`, `date-range`, `many-tabs`, `wide`, `nothing-here`, `thread`, `film`, `sphere`, `sphere-swap` and the names of `step-grid`. In `date-range` the last day goes under the first one when both do not fit. The box of `danger`, `tiles`, `tabs`, `toast`, `disclosure` and `button` grows with the text, so they are whole too.
 
 ## [0.6.0] - 2026-12-31
 

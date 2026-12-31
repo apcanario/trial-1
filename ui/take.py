@@ -219,8 +219,9 @@ def engines_of(names: list[str], source) -> dict[str, str]:
 # ---- A look, for the parts that were taken. The gallery shows a look in shadow roots (`:host`); here it stands in a page, on each element with `data-cell`.
 
 CELL = """/* The box of a part. Your own CSS says another height, and data-mode="dark" or "light" on <html>, or on any box round it, picks the mode. */
-:where([data-cell]) { all: initial; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: max(230px, 14.375em); }
-:where([data-cell][data-played]) { height: max(380px, 23.75em); }
+:where([data-cell]) { all: initial; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 230px; }
+:where([data-cell="danger"], [data-cell="tiles"], [data-cell="tabs"], [data-cell="toast"], [data-cell="disclosure"], [data-cell="button"]) { height: max(230px, 14.375em); }
+:where([data-cell][data-played]) { height: 380px; }
 :where([data-cell]) > [data-part="toast"] { order: 1; }
 """
 
