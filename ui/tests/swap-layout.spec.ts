@@ -13,7 +13,7 @@ import { standsStill } from './stands-still';
 // each look in two modes: a test that opens all of them reaches this limit on a slow machine, so the two longest are split by look
 test.describe.configure({ timeout: 90_000 });
 serveBoard();
-// two times on GitHub the page stopped, and nobody knows why (docs/NEXT.md, step TK-31): the next time the log says what stood still. A page that spins ends an expect.poll too, and then the test is red before its time is over
+// now and then the page stops: Chromium's main thread waits for its compositor (work/reports/TK-61.md). The log says what stood still, and which thread waits. A page that spins ends an expect.poll too, and then the test is red before its time is over
 test.afterEach(async ({ page }, info) => { if (info.status !== info.expectedStatus) console.log(`${info.title}: ${await standsStill(page)}`); });
 // the tiles that the page has from the build, as they stand: the groups of lib/groups.json, and in each the parts from A to Z, with the tiles of one part beside each other
 const json = (file: string) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')), GROUPS: Record<string, string> = json('lib/groups.json'), OF: Record<string, string> = { 'text-field': 'field', 'typed-fields': 'field', 'fixed-fields': 'field', 'form-buttons': 'button' };
